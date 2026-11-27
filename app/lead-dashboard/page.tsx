@@ -37,7 +37,9 @@ export default function LeadDashboardPage() {
 
   const [view, setView] = useState<View>('overview');
   const [menuOpen, setMenuOpen] = useState(false);
-  const [theme, setTheme] = useState<'dark' | 'light'>('dark');
+  const [theme, setTheme] = useState<'dark' | 'light'>('light');
+  // highlight the theme button until the user has tried it once
+  const [themeHint, setThemeHint] = useState(false);
   const [toast, setToast] = useState<ToastState | null>(null);
   const toastTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
   const [replyLeadId, setReplyLeadId] = useState<string | null>(null);
@@ -59,17 +61,22 @@ export default function LeadDashboardPage() {
   // Remember the chosen theme in this browser
   useEffect(() => {
     try {
-      if (localStorage.getItem('ld-theme') === 'light') setTheme('light');
+      // light is the default; dark only if the user chose it earlier
+      if (localStorage.getItem('ld-theme') === 'dark') setTheme('dark');
+      if (localStorage.getItem('ld-theme-seen') !== '1') setThemeHint(true);
     } catch {
-      /* storage blocked: stay on dark */
+      /* storage blocked: stay on light */
+      setThemeHint(true);
     }
   }, []);
 
   const toggleTheme = () => {
     const next = theme === 'dark' ? 'light' : 'dark';
     setTheme(next);
+    setThemeHint(false);
     try {
       localStorage.setItem('ld-theme', next);
+      localStorage.setItem('ld-theme-seen', '1');
     } catch {
       /* ignore */
     }
@@ -157,11 +164,12 @@ export default function LeadDashboardPage() {
         <button
           type="button"
           onClick={toggleTheme}
-          className="absolute top-4 right-4 z-20 border border-white/10 p-2.5 rounded-lg hover:bg-white/[0.06] cursor-pointer"
+          className={`absolute top-4 right-4 z-20 flex items-center gap-2 border px-3 py-2 rounded-lg text-sm hover:bg-white/[0.06] cursor-pointer ${themeHint ? 'ld-hint' : 'border-white/10'}`}
           aria-label={theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode'}
-          title={theme === 'dark' ? 'Light mode' : 'Dark mode'}
+          title={theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode'}
         >
           <Icon name={theme === 'dark' ? 'sun' : 'moon'} size={16} />
+          <span>{theme === 'dark' ? 'Light mode' : 'Dark mode'}</span>
         </button>
         <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[800px] h-[600px] bg-blue-500/[0.07] rounded-full blur-[160px]" />
 
@@ -267,11 +275,12 @@ export default function LeadDashboardPage() {
               )}
               <button
                 onClick={toggleTheme}
-                className="border border-white/10 p-2.5 rounded-lg hover:bg-white/[0.06] transition cursor-pointer"
+                className={`flex items-center gap-2 border px-3 py-2 rounded-lg text-sm hover:bg-white/[0.06] transition cursor-pointer ${themeHint ? 'ld-hint' : 'border-white/10'}`}
                 aria-label={theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode'}
-                title={theme === 'dark' ? 'Light mode' : 'Dark mode'}
+                title={theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode'}
               >
                 <Icon name={theme === 'dark' ? 'sun' : 'moon'} size={16} />
+                <span className="hidden sm:inline">{theme === 'dark' ? 'Light mode' : 'Dark mode'}</span>
               </button>
               <button onClick={() => load()} className="flex items-center gap-2 border border-white/10 px-3.5 py-2 rounded-lg text-sm hover:bg-white/[0.06] transition cursor-pointer">
                 <Icon name="refresh" size={15} />

@@ -47,3 +47,11 @@
 .ld-light .hover\:text-red-300:hover { color:#b91c1c }
 .ld-light .bg-red-500, .ld-light .hover\:bg-red-600:hover { color:#ffffff }
 .ld-light .\[color-scheme\:dark\], .ld-light.\[color-scheme\:dark\] { color-scheme:light }
+
+/* Pulsing highlight on the theme button until the user has tried it once */
+@keyframes ld-pulse {
+  0%   { box-shadow: 0 0 0 0 rgba(51,114,241,.55); }
+  70%  { box-shadow: 0 0 0 10px rgba(51,114,241,0); }
+  100% { box-shadow: 0 0 0 0 rgba(51,114,241,0); }
+}
+.ld-hint { border-color: rgba(51,114,241,.75); animation: ld-pulse 1.8s ease-out infinite; }

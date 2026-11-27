@@ -1,0 +1,49 @@
+/* Light theme for /lead-dashboard. Active only when the root has .ld-light.
+   Dark theme = default Tailwind classes (untouched). Generated from the classes the dashboard uses. */
+.ld-root { --ld-dot: #0a0a0a; }
+.ld-light { --ld-dot: #ffffff; color-scheme: light; color: #0f172a; }
+.ld-light .text-white, .ld-light.text-white { color:#0f172a }
+.ld-light .hover\:text-white:hover { color:#0f172a }
+.ld-light .text-white\/30, .ld-light.text-white\/30 { color:rgba(15,23,42,0.475) }
+.ld-light .text-white\/40, .ld-light.text-white\/40 { color:rgba(15,23,42,0.55) }
+.ld-light .text-white\/50, .ld-light.text-white\/50 { color:rgba(15,23,42,0.625) }
+.ld-light .text-white\/60, .ld-light.text-white\/60 { color:rgba(15,23,42,0.7) }
+.ld-light .text-white\/70, .ld-light.text-white\/70 { color:rgba(15,23,42,0.775) }
+.ld-light .text-white\/80, .ld-light.text-white\/80 { color:rgba(15,23,42,0.85) }
+.ld-light .text-white\/85, .ld-light.text-white\/85 { color:rgba(15,23,42,0.887) }
+.ld-light .border-white\/10, .ld-light.border-white\/10 { border-color:rgba(15,23,42,0.12) }
+.ld-light .border-white\/\[0\.08\], .ld-light.border-white\/\[0\.08\] { border-color:rgba(15,23,42,0.1) }
+.ld-light .border-white\/\[0\.06\], .ld-light.border-white\/\[0\.06\] { border-color:rgba(15,23,42,0.08) }
+.ld-light .border-white\/\[0\.04\], .ld-light.border-white\/\[0\.04\] { border-color:rgba(15,23,42,0.06) }
+.ld-light .border-white\/15, .ld-light.border-white\/15 { border-color:rgba(15,23,42,0.16) }
+.ld-light .border-white\/20, .ld-light.border-white\/20 { border-color:rgba(15,23,42,0.2) }
+.ld-light .border-white, .ld-light.border-white { border-color:#0f172a }
+.ld-light .bg-white\/\[0\.03\], .ld-light.bg-white\/\[0\.03\] { background-color:rgba(15,23,42,0.035) }
+.ld-light .bg-white\/\[0\.04\], .ld-light.bg-white\/\[0\.04\] { background-color:rgba(15,23,42,0.045) }
+.ld-light .bg-white\/\[0\.05\], .ld-light.bg-white\/\[0\.05\] { background-color:rgba(15,23,42,0.055) }
+.ld-light .bg-white\/\[0\.06\], .ld-light.bg-white\/\[0\.06\] { background-color:rgba(15,23,42,0.07) }
+.ld-light .bg-white\/\[0\.08\], .ld-light.bg-white\/\[0\.08\] { background-color:rgba(15,23,42,0.09) }
+.ld-light .hover\:bg-white\/\[0\.03\]:hover { background-color:rgba(15,23,42,0.045) }
+.ld-light .hover\:bg-white\/\[0\.04\]:hover { background-color:rgba(15,23,42,0.055) }
+.ld-light .hover\:bg-white\/\[0\.05\]:hover { background-color:rgba(15,23,42,0.065) }
+.ld-light .hover\:bg-white\/\[0\.06\]:hover { background-color:rgba(15,23,42,0.08) }
+.ld-light .bg-white\/\[0\.03\].rounded-2xl { background-color:#ffffff; box-shadow:0 1px 2px rgba(15,23,42,.06) }
+.ld-light .bg-black, .ld-light.bg-black { background-color:#f4f5f7 }
+.ld-light .bg-\[\#0a0a0a\], .ld-light.bg-\[\#0a0a0a\] { background-color:#ffffff }
+.ld-light .bg-black\/80:not(.absolute):not(.fixed) { background-color:rgba(255,255,255,.88) }
+.ld-light .bg-black\/80.absolute, .ld-light .bg-black\/70.absolute, .ld-light .bg-black\/70.fixed { background-color:rgba(15,23,42,.45) }
+.ld-light .bg-white.text-\[\#080808\] { background-color:#0f172a; color:#ffffff }
+.ld-light .hover\:bg-white\/90:hover { background-color:rgba(15,23,42,.88) }
+.ld-light .text-black\/50, .ld-light.text-black\/50 { color:rgba(255,255,255,.65) }
+.ld-light .bg-\[\#080808\].text-white { background-color:#ffffff; color:#0f172a }
+.ld-light .text-\[\#60ccf1\], .ld-light.text-\[\#60ccf1\] { color:#0369a1 }
+.ld-light .text-amber-300, .ld-light.text-amber-300 { color:#b45309 }
+.ld-light .text-amber-200, .ld-light.text-amber-200 { color:#92400e }
+.ld-light .text-red-400, .ld-light.text-red-400 { color:#dc2626 }
+.ld-light .text-red-300, .ld-light.text-red-300 { color:#b91c1c }
+.ld-light .text-emerald-400, .ld-light.text-emerald-400 { color:#059669 }
+.ld-light .text-emerald-300, .ld-light.text-emerald-300 { color:#047857 }
+.ld-light .text-violet-300, .ld-light.text-violet-300 { color:#6d28d9 }
+.ld-light .hover\:text-red-300:hover { color:#b91c1c }
+.ld-light .bg-red-500, .ld-light .hover\:bg-red-600:hover { color:#ffffff }
+.ld-light .\[color-scheme\:dark\], .ld-light.\[color-scheme\:dark\] { color-scheme:light }

@@ -219,6 +219,7 @@ export default function ContactSection() {
                     id="firstName"
                     type="text"
                     name="firstName"
+                    autoComplete="given-name"
                     placeholder="First Name"
                     required
                     className="w-full bg-white/[0.04] border border-white/[0.1] rounded-xl px-4 py-3 text-white text-sm placeholder:text-white/20 outline-none transition-all duration-300 focus:border-[#60ccf1]/50 focus:bg-white/[0.06] focus:shadow-[0_0_20px_rgba(96,204,241,0.06)]"
@@ -237,6 +238,7 @@ export default function ContactSection() {
                     id="lastName"
                     type="text"
                     name="lastName"
+                    autoComplete="family-name"
                     placeholder="Last Name"
                     required
                     className="w-full bg-white/[0.04] border border-white/[0.1] rounded-xl px-4 py-3 text-white text-sm placeholder:text-white/20 outline-none transition-all duration-300 focus:border-[#60ccf1]/50 focus:bg-white/[0.06] focus:shadow-[0_0_20px_rgba(96,204,241,0.06)]"
@@ -257,6 +259,7 @@ export default function ContactSection() {
                   id="email"
                   type="email"
                   name="email"
+                  autoComplete="email"
                   placeholder="Email Address"
                   required
                   className="w-full bg-white/[0.04] border border-white/[0.1] rounded-xl px-4 py-3 text-white text-sm placeholder:text-white/20 outline-none transition-all duration-300 focus:border-[#60ccf1]/50 focus:bg-white/[0.06] focus:shadow-[0_0_20px_rgba(96,204,241,0.06)]"
@@ -276,6 +279,7 @@ export default function ContactSection() {
                   id="subject"
                   type="text"
                   name="subject"
+                  autoComplete="off"
                   placeholder="Need help fixing conversion data"
                   className="w-full bg-white/[0.04] border border-white/[0.1] rounded-xl px-4 py-3 text-white text-sm placeholder:text-white/20 outline-none transition-all duration-300 focus:border-[#60ccf1]/50 focus:bg-white/[0.06] focus:shadow-[0_0_20px_rgba(96,204,241,0.06)]"
                 />
@@ -400,6 +404,10 @@ export default function ContactSection() {
                   name="hp_field_x7"
                   tabIndex={-1}
                   autoComplete="off"
+                  readOnly
+                  data-lpignore="true"
+                  data-1p-ignore="true"
+                  data-form-type="other"
                 />
               </div>
 

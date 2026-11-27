@@ -81,15 +81,29 @@ async function checkEmail(email: string): Promise<string | null> {
 
 type Row = Record<string, string | null>;
 
+// Env values can arrive with stray \r, spaces or quotes (e.g. pasted from a Windows .env file into the
+// hosting dashboard). That silently breaks SMTP host/login, so every value is cleaned first.
+const env = (name: string) => (process.env[name] ?? '').replace(/[\r\n]/g, '').trim().replace(/^["']|["']$/g, '').trim();
+
 // Builds the SMTP transport once per request. Returns null (with a log) if env vars are missing.
 function getMailer() {
-  const { SMTP_HOST, SMTP_PORT, SMTP_USER, SMTP_PASS, CONTACT_TO_EMAIL, CONTACT_FROM_EMAIL } = process.env;
-  if (!SMTP_HOST || !SMTP_USER || !SMTP_PASS || !CONTACT_TO_EMAIL) {
-    console.warn('Email skipped: SMTP_HOST / SMTP_USER / SMTP_PASS / CONTACT_TO_EMAIL env vars are not set');
+  const SMTP_HOST = env('SMTP_HOST');
+  const SMTP_PORT = env('SMTP_PORT');
+  const SMTP_USER = env('SMTP_USER');
+  const SMTP_PASS = env('SMTP_PASS').replace(/\s+/g, ''); // Gmail app passwords are often copied with spaces
+  const CONTACT_TO_EMAIL = env('CONTACT_TO_EMAIL');
+  const CONTACT_FROM_EMAIL = env('CONTACT_FROM_EMAIL');
+
+  const missing = Object.entries({ SMTP_HOST, SMTP_USER, SMTP_PASS, CONTACT_TO_EMAIL })
+    .filter(([, v]) => !v)
+    .map(([k]) => k);
+  if (missing.length) {
+    console.error('EMAIL SKIPPED - missing env vars on this server:', missing.join(', '));
     return null;
   }
 
   const port = Number(SMTP_PORT) || 465;
+  console.log(`SMTP config: host=${SMTP_HOST} port=${port} user=${SMTP_USER} to=${CONTACT_TO_EMAIL}`);
   const transporter = nodemailer.createTransport({
     host: SMTP_HOST,
     port,

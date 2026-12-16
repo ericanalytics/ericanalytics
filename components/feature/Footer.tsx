@@ -94,7 +94,7 @@ export default function Footer() {
 
   <li>
   <a
-    href="https://www.upwork.com/freelancers/ericanalytics"
+    href="https://www.upwork.com/freelancers/ericcase"
     target="_blank"
     rel="noopener noreferrer"
     aria-label="Upwork"

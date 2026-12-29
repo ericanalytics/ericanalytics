@@ -5,6 +5,7 @@ import { SITE_URL, makeExcerpt } from '../../../lib/blog';
 import { getPostBySlug, getRelatedPosts } from '../../../lib/blogData';
 import { getBlogSettings } from '../../../lib/blogSettings';
 
+
 type Props = { params: Promise<{ slug: string }> };
 
 export const revalidate = 300;
@@ -23,7 +24,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     title,
     description,
     alternates: { canonical },
-    robots: post.noindex ? { index: false, follow: true } : undefined,
+    robots: { index: !post.noindex, follow: true },
     openGraph: {
       type: 'article',
       title,

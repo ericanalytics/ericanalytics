@@ -14,6 +14,7 @@ export async function generateMetadata(): Promise<Metadata> {
     },
     title: s.meta_title,
     description: s.meta_description,
+    robots: { index: true, follow: true },
     icons: {
       icon: '/images/eric-analytics/favicon.ico',
     },

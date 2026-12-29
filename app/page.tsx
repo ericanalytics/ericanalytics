@@ -1,3 +1,4 @@
+import type { Metadata } from 'next';
 import Header from '@/components/feature/Header';
 import Footer from '@/components/feature/Footer';
 import HeroSection from '@/components/home/HeroSection';
@@ -17,6 +18,10 @@ import ContactSection from '@/components/home/ContactSection';
 // ✅ NEW: schema imports
 import JsonLd from '@/components/JsonLd';
 import { organization, website, person, faq } from '@/lib/schema';
+
+export const metadata: Metadata = {
+  robots: { index: true, follow: true },
+};
 
 export default function Home() {
   return (

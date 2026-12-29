@@ -40,7 +40,7 @@ export async function generateMetadata({ searchParams }: Props): Promise<Metadat
     title: page > 1 ? `${title} (Page ${page})` : title,
     description: settings.meta_description,
     alternates: { canonical },
-    robots: settings.noindex || filtered ? { index: false, follow: true } : undefined,
+    robots: { index: !(settings.noindex || filtered), follow: true },
     openGraph: {
       title,
       description: settings.meta_description,

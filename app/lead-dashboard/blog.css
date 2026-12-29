@@ -1,0 +1,62 @@
+/* Blog editor styles (dashboard). Article typography itself comes from app/blog/blog-prose.css */
+.ld-light .blog-prose {
+  --bp-text: #1e293b;
+  --bp-head: #0f172a;
+  --bp-muted: #64748b;
+  --bp-link: #0369a1;
+  --bp-border: rgba(15, 23, 42, 0.14);
+  --bp-soft: rgba(15, 23, 42, 0.045);
+  --bp-code-bg: rgba(15, 23, 42, 0.08);
+  --bp-mark: rgba(250, 204, 21, 0.45);
+}
+
+.be-surface { background: rgba(255,255,255,0.03); }
+.ld-light .be-surface { background: #ffffff; }
+
+.be-editor .ProseMirror { outline: none; min-height: 460px; padding: 28px 32px 48px; }
+.be-editor .ProseMirror > * + * { margin-top: 0; }
+.be-editor .ProseMirror p.is-editor-empty:first-child::before {
+  content: attr(data-placeholder);
+  float: left; height: 0; pointer-events: none; color: var(--bp-muted);
+}
+.be-editor .ProseMirror img.ProseMirror-selectednode,
+.be-editor .ProseMirror .ProseMirror-selectednode { outline: 2px solid #3372f1; outline-offset: 2px; }
+.be-editor .ProseMirror table { table-layout: fixed; overflow: hidden; }
+.be-editor .ProseMirror td, .be-editor .ProseMirror th { position: relative; min-width: 60px; }
+.be-editor .ProseMirror .selectedCell::after {
+  content: ''; position: absolute; inset: 0; background: rgba(51,114,241,0.22); pointer-events: none;
+}
+.be-editor .ProseMirror .column-resize-handle {
+  position: absolute; right: -2px; top: 0; bottom: 0; width: 4px; background: #3372f1; pointer-events: none;
+}
+.be-editor .tableWrapper { overflow-x: auto; margin: 1.8em 0; }
+.be-editor .ProseMirror pre[data-lang]::before { content: none; }
+.be-editor .ProseMirror div[data-youtube-video] { cursor: default; }
+
+.be-html {
+  width: 100%; min-height: 460px; padding: 20px 24px; resize: vertical;
+  font: 13px/1.65 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  background: transparent; outline: none; tab-size: 2;
+}
+
+.be-tb-btn {
+  min-width: 32px; height: 32px; padding: 0 9px; border-radius: 8px;
+  font-size: 13px; font-weight: 600; line-height: 1; cursor: pointer;
+  color: rgba(255,255,255,0.72); border: 1px solid transparent; transition: background .15s, color .15s;
+  display: inline-flex; align-items: center; justify-content: center; gap: 6px; white-space: nowrap;
+}
+.be-tb-btn:hover:not(:disabled) { background: rgba(255,255,255,0.08); color: #fff; }
+.be-tb-btn:disabled { opacity: .3; cursor: default; }
+.be-tb-btn.on { background: rgba(96,204,241,0.16); color: #60ccf1; border-color: rgba(96,204,241,0.3); }
+.be-tb-sep { width: 1px; height: 20px; background: rgba(255,255,255,0.12); margin: 0 4px; }
+.ld-light .be-tb-btn { color: rgba(15,23,42,0.72); }
+.ld-light .be-tb-btn:hover:not(:disabled) { background: rgba(15,23,42,0.08); color: #0f172a; }
+.ld-light .be-tb-btn.on { background: rgba(3,105,161,0.12); color: #0369a1; border-color: rgba(3,105,161,0.3); }
+.ld-light .be-tb-sep { background: rgba(15,23,42,0.15); }
+
+/* light-theme versions of the text/background shades used by the Blog screens */
+.ld-light .text-white\/45 { color: rgba(15, 23, 42, 0.58); }
+.ld-light .text-white\/55 { color: rgba(15, 23, 42, 0.66); }
+.ld-light .bg-white\/\[0\.1\], .ld-light .bg-white\/\[0\.12\] { background-color: rgba(15, 23, 42, 0.1); }
+.ld-light .hover\:bg-white\/10:hover { background-color: rgba(15, 23, 42, 0.08); }
+.ld-light .hover\:border-white\/30:hover { border-color: rgba(15, 23, 42, 0.3); }

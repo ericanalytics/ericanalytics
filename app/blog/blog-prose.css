@@ -1,0 +1,174 @@
+/* Article typography. Used by the public blog AND by the dashboard editor, so what you write looks like what readers see.
+   Colours come from variables: the dashboard overrides them for its light theme. */
+
+.blog-prose {
+  --bp-text: rgba(255, 255, 255, 0.82);
+  --bp-head: #ffffff;
+  --bp-muted: rgba(255, 255, 255, 0.5);
+  --bp-link: #60ccf1;
+  --bp-border: rgba(255, 255, 255, 0.12);
+  --bp-soft: rgba(255, 255, 255, 0.05);
+  --bp-code-bg: rgba(255, 255, 255, 0.09);
+  --bp-pre-bg: #0d1117;
+  --bp-pre-fg: #e6edf3;
+  --bp-quote: #3372f1;
+  --bp-mark: rgba(250, 204, 21, 0.32);
+
+  color: var(--bp-text);
+  font-size: 1.0625rem;
+  line-height: 1.85;
+  overflow-wrap: break-word;
+}
+
+.blog-prose > *:first-child { margin-top: 0; }
+.blog-prose > *:last-child { margin-bottom: 0; }
+
+.blog-prose p { margin: 0 0 1.35em; }
+
+.blog-prose h2,
+.blog-prose h3,
+.blog-prose h4 {
+  color: var(--bp-head);
+  font-weight: 700;
+  line-height: 1.28;
+  letter-spacing: -0.01em;
+  scroll-margin-top: 120px;
+}
+.blog-prose h2 { font-size: 1.85rem; margin: 2.1em 0 0.7em; }
+.blog-prose h3 { font-size: 1.4rem; margin: 1.9em 0 0.6em; }
+.blog-prose h4 { font-size: 1.15rem; margin: 1.7em 0 0.5em; }
+
+.blog-prose a {
+  color: var(--bp-link);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  text-decoration-thickness: 1px;
+}
+.blog-prose a:hover { text-decoration-thickness: 2px; }
+
+.blog-prose strong, .blog-prose b { color: var(--bp-head); font-weight: 650; }
+.blog-prose em, .blog-prose i { font-style: italic; }
+.blog-prose u { text-underline-offset: 3px; }
+.blog-prose s, .blog-prose del { opacity: 0.7; }
+.blog-prose mark { background: var(--bp-mark); color: inherit; padding: 0.05em 0.25em; border-radius: 4px; }
+.blog-prose sub, .blog-prose sup { font-size: 0.75em; }
+
+.blog-prose ul, .blog-prose ol { margin: 0 0 1.35em; padding-left: 1.6em; }
+.blog-prose ul { list-style: disc; }
+.blog-prose ol { list-style: decimal; }
+.blog-prose li { margin: 0.4em 0; padding-left: 0.2em; }
+.blog-prose li::marker { color: var(--bp-muted); }
+.blog-prose li > p { margin: 0; }
+.blog-prose li > ul, .blog-prose li > ol { margin: 0.4em 0 0; }
+
+.blog-prose blockquote {
+  margin: 1.8em 0;
+  padding: 0.7em 1.3em;
+  border-left: 3px solid var(--bp-quote);
+  background: var(--bp-soft);
+  border-radius: 0 12px 12px 0;
+  font-style: italic;
+}
+.blog-prose blockquote p:last-child { margin-bottom: 0; }
+
+.blog-prose hr { border: 0; border-top: 1px solid var(--bp-border); margin: 2.4em 0; }
+
+.blog-prose img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  margin: 1.9em auto;
+  border-radius: 14px;
+}
+
+.blog-prose code {
+  font-family: ui-monospace, SFMono-Regular, 'JetBrains Mono', Menlo, Consolas, monospace;
+  font-size: 0.88em;
+  background: var(--bp-code-bg);
+  padding: 0.15em 0.4em;
+  border-radius: 6px;
+}
+
+.blog-prose pre {
+  position: relative;
+  margin: 1.8em 0;
+  padding: 1.15em 1.3em;
+  background: var(--bp-pre-bg);
+  color: var(--bp-pre-fg);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 14px;
+  overflow-x: auto;
+  font-size: 0.88rem;
+  line-height: 1.7;
+  tab-size: 2;
+}
+.blog-prose pre code {
+  display: block;
+  background: none;
+  padding: 0;
+  border-radius: 0;
+  font-size: inherit;
+  color: inherit;
+  white-space: pre;
+}
+
+/* language label + copy button (the copy button is added by CodeCopy on the public site) */
+.blog-prose pre[data-lang] { padding-top: 2.7em; }
+.blog-prose pre[data-lang]::before {
+  content: attr(data-lang);
+  position: absolute;
+  top: 0.75em;
+  left: 1.3em;
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: rgba(230, 237, 243, 0.45);
+  font-family: Inter, system-ui, sans-serif;
+}
+.blog-prose pre .code-copy {
+  position: absolute;
+  top: 0.5em;
+  right: 0.6em;
+  font: 600 0.72rem Inter, system-ui, sans-serif;
+  color: rgba(230, 237, 243, 0.75);
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 8px;
+  padding: 0.3em 0.75em;
+  cursor: pointer;
+}
+.blog-prose pre .code-copy:hover { background: rgba(255, 255, 255, 0.16); color: #fff; }
+
+/* tables */
+.blog-prose .table-wrap { overflow-x: auto; margin: 1.8em 0; border: 1px solid var(--bp-border); border-radius: 12px; }
+.blog-prose table { width: 100%; border-collapse: collapse; font-size: 0.95rem; line-height: 1.6; margin: 0; }
+.blog-prose th, .blog-prose td { border: 1px solid var(--bp-border); padding: 0.65em 0.95em; text-align: left; vertical-align: top; }
+.blog-prose .table-wrap th, .blog-prose .table-wrap td { border-top: 0; }
+.blog-prose .table-wrap tr > *:first-child { border-left: 0; }
+.blog-prose .table-wrap tr > *:last-child { border-right: 0; }
+.blog-prose th { background: var(--bp-soft); color: var(--bp-head); font-weight: 650; }
+.blog-prose td p, .blog-prose th p { margin: 0; }
+
+/* YouTube embeds */
+.blog-prose div[data-youtube-video] {
+  margin: 1.9em 0;
+  aspect-ratio: 16 / 9;
+  border-radius: 14px;
+  overflow: hidden;
+  background: #000;
+}
+.blog-prose div[data-youtube-video] iframe { width: 100%; height: 100%; border: 0; display: block; }
+
+/* syntax colours (GitHub dark). Same class names are produced on the public site and inside the editor */
+.hljs-comment, .hljs-quote { color: #8b949e; font-style: italic; }
+.hljs-keyword, .hljs-selector-tag, .hljs-literal, .hljs-doctag, .hljs-type, .hljs-template-tag { color: #ff7b72; }
+.hljs-string, .hljs-regexp, .hljs-meta .hljs-string { color: #a5d6ff; }
+.hljs-number, .hljs-symbol, .hljs-bullet, .hljs-attr, .hljs-attribute, .hljs-variable, .hljs-template-variable, .hljs-property { color: #79c0ff; }
+.hljs-title, .hljs-title.class_, .hljs-title.function_, .hljs-section { color: #d2a8ff; }
+.hljs-built_in, .hljs-name, .hljs-tag { color: #7ee787; }
+.hljs-meta, .hljs-selector-id, .hljs-selector-class, .hljs-params { color: #ffa657; }
+.hljs-addition { color: #aff5b4; background: rgba(46, 160, 67, 0.2); }
+.hljs-deletion { color: #ffdcd7; background: rgba(248, 81, 73, 0.2); }
+.hljs-emphasis { font-style: italic; }
+.hljs-strong { font-weight: 700; }

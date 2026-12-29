@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://ericanalytics.net/sitemap.xml
+Sitemap: https://ericanalytics.net/blog-sitemap.xml

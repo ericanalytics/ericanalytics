@@ -6,6 +6,7 @@ import CodeCopy from './CodeCopy';
 import ShareButtons from './ShareButtons';
 import PostCard from './PostCard';
 import TableOfContents from './TableOfContents';
+import PostFaqs from './PostFaqs';
 import type { BlogSettings } from '../../lib/blogSettings';
 import {
   SITE_URL,
@@ -28,6 +29,8 @@ export default function PostView({
   preview?: boolean;
 }) {
   const { html, toc } = renderPostContent(post.content);
+  const faqs = post.faqs || [];
+  if (faqs.length && post.faq_heading) toc.push({ id: 'post-faqs', text: post.faq_heading, level: 2 });
   const url = postUrl(post.slug);
   const image = post.og_image || post.featured_image || `${SITE_URL}/images/eric-analytics/og-image.png`;
   const description = post.meta_description || post.excerpt || makeExcerpt(post.content);
@@ -122,6 +125,8 @@ export default function PostView({
           <div className={`mx-auto px-4 sm:px-6 mt-12 sm:mt-14 ${showToc ? 'max-w-[1060px] lg:grid lg:grid-cols-[minmax(0,1fr)_250px] lg:gap-14' : 'max-w-[760px]'}`}>
             <div className="min-w-0 max-w-[760px] mx-auto lg:mx-0 w-full">
               <div className="blog-prose" dangerouslySetInnerHTML={{ __html: html }} />
+
+              {faqs.length > 0 && <PostFaqs faqs={faqs} heading={post.faq_heading || ''} />}
 
               {post.tags.length > 0 && (
                 <div className="mt-12 flex flex-wrap gap-2">

@@ -106,7 +106,7 @@ export default async function BlogIndex({ searchParams }: Props) {
           <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[900px] h-[420px] bg-blue-500/[0.08] rounded-full blur-[150px] pointer-events-none" />
           <div className="relative max-w-[1180px] mx-auto px-4 sm:px-6 pt-16 sm:pt-24 pb-10 text-center">
             {settings.hero_eyebrow && (
-              <p className="text-xs uppercase tracking-[0.25em] text-[#60ccf1] font-medium">{settings.hero_eyebrow}</p>
+              <p className="text-base sm:text-lg uppercase tracking-[0.25em] text-[#60ccf1] font-medium">{settings.hero_eyebrow}</p>
             )}
             <h1 className="mt-4 text-4xl sm:text-6xl font-bold text-white tracking-tight leading-[1.08]">
               {category || settings.hero_heading}

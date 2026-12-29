@@ -23,7 +23,10 @@
 .blog-prose > *:first-child { margin-top: 0; }
 .blog-prose > *:last-child { margin-bottom: 0; }
 
-.blog-prose p { margin: 0 0 1.35em; }
+.blog-prose p {
+  margin: 0 0 1.35em;
+  text-align: justify !important;
+}
 
 .blog-prose h2,
 .blog-prose h3,

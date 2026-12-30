@@ -7,6 +7,7 @@ import ShareButtons from './ShareButtons';
 import PostCard from './PostCard';
 import TableOfContents from './TableOfContents';
 import PostFaqs from './PostFaqs';
+import ImageLightbox from './ImageLightbox';
 import type { BlogSettings } from '../../lib/blogSettings';
 import {
   SITE_URL,
@@ -42,6 +43,7 @@ export default function PostView({
     '@type': 'BlogPosting',
     headline: post.title,
     description,
+    url: post.canonical_url || url,
     image: [image],
     datePublished: post.published_at || post.created_at,
     dateModified: post.updated_at,
@@ -54,6 +56,16 @@ export default function PostView({
       logo: { '@type': 'ImageObject', url: `${SITE_URL}/images/eric-analytics/logo.png` },
     },
     mainEntityOfPage: { '@type': 'WebPage', '@id': post.canonical_url || url },
+  };
+
+  const faqSchema = {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: faqs.map((f) => ({
+      '@type': 'Question',
+      name: f.question,
+      acceptedAnswer: { '@type': 'Answer', text: f.answer },
+    })),
   };
 
   const breadcrumbs = {
@@ -70,8 +82,10 @@ export default function PostView({
     <>
       {!preview && <JsonLd data={blogPosting} />}
       {!preview && <JsonLd data={breadcrumbs} />}
+      {!preview && faqs.length > 0 && <JsonLd data={faqSchema} />}
       <Header />
       <CodeCopy />
+      <ImageLightbox />
 
       {preview && (
         <div className="fixed top-[96px] inset-x-0 z-40 bg-amber-400 text-black text-sm font-medium text-center py-2 px-4">
